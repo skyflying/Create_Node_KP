@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "line-node-processor"
+description = "KP (chainage) tools for lines: nodes, KP and DCC lookup, cutting by KP range, elevation profiles and reports"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Mingyi Hsu" }]
+dynamic = ["version"]
+dependencies = ["PySide6-Essentials>=6.5", "numpy>=1.24", "pyogrio>=0.7", "pyproj>=3.5", "rasterio>=1.3", "shapely>=2.0"]
+
+[project.urls]
+Homepage = "https://github.com/skyflying/Create_Node_KP"
+
+[project.scripts]
+line-node-processor = "line_node_processor.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "line_node_processor.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["line_node_processor*"]
+
+[tool.setuptools.package-data]
+line_node_processor = ["icon.ico"]
